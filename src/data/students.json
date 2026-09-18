@@ -1,0 +1,904 @@
+{
+  "students": [
+    {
+      "id": 1,
+      "name": "Prisha Mukherjee",
+      "course": "BCA",
+      "phone": "+91 9774109294",
+      "roomNo": "A-112",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 2,
+      "name": "Nitin Mukherjee",
+      "course": "BA",
+      "phone": "+91 8404687997",
+      "roomNo": "B-115",
+      "sharingType": "Four Sharing",
+      "monthlyFee": 15000
+    },
+    {
+      "id": 3,
+      "name": "Kritika Kapoor",
+      "course": "M.Com",
+      "phone": "+91 6931074459",
+      "roomNo": "B-101",
+      "sharingType": "Four Sharing",
+      "monthlyFee": 15000
+    },
+    {
+      "id": 4,
+      "name": "Vihaan Gupta",
+      "course": "BCA",
+      "phone": "+91 6700392684",
+      "roomNo": "C-100",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 5,
+      "name": "Aarohi Krishnan",
+      "course": "M.Com",
+      "phone": "+91 7863362744",
+      "roomNo": "A-108",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 6,
+      "name": "Arjun Pillai",
+      "course": "MBA",
+      "phone": "+91 9240317503",
+      "roomNo": "A-117",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 7,
+      "name": "Sneha Chatterjee",
+      "course": "B.Tech ECE",
+      "phone": "+91 9065485662",
+      "roomNo": "A-104",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 8,
+      "name": "Siya Kumar",
+      "course": "LLB",
+      "phone": "+91 8006701655",
+      "roomNo": "D-116",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 9,
+      "name": "Riya Chatterjee",
+      "course": "B.Sc",
+      "phone": "+91 8592816184",
+      "roomNo": "D-112",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 10,
+      "name": "Manav Rao",
+      "course": "BBA",
+      "phone": "+91 9734482200",
+      "roomNo": "C-113",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 11,
+      "name": "Diya Mukherjee",
+      "course": "MBA",
+      "phone": "+91 6971679558",
+      "roomNo": "C-119",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 12,
+      "name": "Rudra Roy",
+      "course": "B.Tech ME",
+      "phone": "+91 8069162513",
+      "roomNo": "A-119",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 13,
+      "name": "Nitin Reddy",
+      "course": "B.Com",
+      "phone": "+91 7434858829",
+      "roomNo": "C-113",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 14,
+      "name": "Anika Verma",
+      "course": "B.Sc",
+      "phone": "+91 8451375878",
+      "roomNo": "C-111",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 15,
+      "name": "Naman Mukherjee",
+      "course": "BBA",
+      "phone": "+91 7047946817",
+      "roomNo": "D-104",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 16,
+      "name": "Kunal Krishnan",
+      "course": "BBA",
+      "phone": "+91 9098993956",
+      "roomNo": "B-115",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 17,
+      "name": "Ankit Verma",
+      "course": "B.Tech ME",
+      "phone": "+91 7056119758",
+      "roomNo": "A-109",
+      "sharingType": "Four Sharing",
+      "monthlyFee": 15000
+    },
+    {
+      "id": 18,
+      "name": "Vanya Jha",
+      "course": "BCA",
+      "phone": "+91 7056175334",
+      "roomNo": "A-104",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 19,
+      "name": "Kabir Banerjee",
+      "course": "LLB",
+      "phone": "+91 7320237751",
+      "roomNo": "A-114",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 20,
+      "name": "Mohit Gupta",
+      "course": "B.Sc",
+      "phone": "+91 6941404717",
+      "roomNo": "C-104",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 21,
+      "name": "Rohan Tiwari",
+      "course": "MBA",
+      "phone": "+91 8485617115",
+      "roomNo": "A-113",
+      "sharingType": "Four Sharing",
+      "monthlyFee": 15000
+    },
+    {
+      "id": 22,
+      "name": "Shreya Ghosh",
+      "course": "MCA",
+      "phone": "+91 9008352519",
+      "roomNo": "A-100",
+      "sharingType": "Four Sharing",
+      "monthlyFee": 15000
+    },
+    {
+      "id": 23,
+      "name": "Aarohi Mukherjee",
+      "course": "B.Sc",
+      "phone": "+91 7909521726",
+      "roomNo": "A-118",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 24,
+      "name": "Swati Pillai",
+      "course": "LLB",
+      "phone": "+91 7190854307",
+      "roomNo": "B-103",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 25,
+      "name": "Simran Chauhan",
+      "course": "LLB",
+      "phone": "+91 9941369073",
+      "roomNo": "C-114",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 26,
+      "name": "Aarav Yadav",
+      "course": "MBA",
+      "phone": "+91 9290856176",
+      "roomNo": "C-117",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 27,
+      "name": "Aadhya Rathore",
+      "course": "B.Sc",
+      "phone": "+91 6015944957",
+      "roomNo": "C-108",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 28,
+      "name": "Tanya Singh",
+      "course": "B.Tech ECE",
+      "phone": "+91 9646587112",
+      "roomNo": "B-106",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 29,
+      "name": "Naman Pandey",
+      "course": "BCA",
+      "phone": "+91 9584096227",
+      "roomNo": "B-102",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 30,
+      "name": "Suraj Pandey",
+      "course": "BA",
+      "phone": "+91 7223393412",
+      "roomNo": "D-102",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 31,
+      "name": "Aditya Desai",
+      "course": "B.Sc",
+      "phone": "+91 6586318941",
+      "roomNo": "A-103",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 32,
+      "name": "Devansh Roy",
+      "course": "BCA",
+      "phone": "+91 7158325959",
+      "roomNo": "D-112",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 33,
+      "name": "Jiya Kumar",
+      "course": "MCA",
+      "phone": "+91 7168934851",
+      "roomNo": "B-102",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 34,
+      "name": "Kabir Nair",
+      "course": "BCA",
+      "phone": "+91 7648001618",
+      "roomNo": "A-105",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 35,
+      "name": "Rajat Shah",
+      "course": "BBA",
+      "phone": "+91 8552451765",
+      "roomNo": "B-105",
+      "sharingType": "Four Sharing",
+      "monthlyFee": 15000
+    },
+    {
+      "id": 36,
+      "name": "Aadhya Bhatt",
+      "course": "BCA",
+      "phone": "+91 9026531296",
+      "roomNo": "C-110",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 37,
+      "name": "Ishaan Joshi",
+      "course": "B.Com",
+      "phone": "+91 6446913134",
+      "roomNo": "A-119",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 38,
+      "name": "Saanvi Pandey",
+      "course": "MBA",
+      "phone": "+91 6277141398",
+      "roomNo": "B-101",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 39,
+      "name": "Jiya Reddy",
+      "course": "MCA",
+      "phone": "+91 9654338239",
+      "roomNo": "C-112",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 40,
+      "name": "Myra Rathore",
+      "course": "B.Tech ME",
+      "phone": "+91 8425187096",
+      "roomNo": "A-113",
+      "sharingType": "Four Sharing",
+      "monthlyFee": 15000
+    },
+    {
+      "id": 41,
+      "name": "Shreya Singh",
+      "course": "LLB",
+      "phone": "+91 9515252461",
+      "roomNo": "C-109",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 42,
+      "name": "Lakshya Rao",
+      "course": "BBA",
+      "phone": "+91 6399086895",
+      "roomNo": "A-108",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 43,
+      "name": "Anvi Jha",
+      "course": "BCA",
+      "phone": "+91 8898737195",
+      "roomNo": "A-111",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 44,
+      "name": "Kritika Pandey",
+      "course": "MCA",
+      "phone": "+91 6667364694",
+      "roomNo": "B-105",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 45,
+      "name": "Aryan Nair",
+      "course": "B.Tech ECE",
+      "phone": "+91 8072616174",
+      "roomNo": "C-108",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 46,
+      "name": "Rahul Reddy",
+      "course": "B.Sc",
+      "phone": "+91 8742939891",
+      "roomNo": "A-117",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 47,
+      "name": "Kiara Joshi",
+      "course": "BCA",
+      "phone": "+91 7177135526",
+      "roomNo": "A-100",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 48,
+      "name": "Krishna Menon",
+      "course": "B.Tech ECE",
+      "phone": "+91 8811184186",
+      "roomNo": "A-118",
+      "sharingType": "Four Sharing",
+      "monthlyFee": 15000
+    },
+    {
+      "id": 49,
+      "name": "Deepak Patel",
+      "course": "BBA",
+      "phone": "+91 6848628831",
+      "roomNo": "A-104",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 50,
+      "name": "Kavya Pandey",
+      "course": "M.Com",
+      "phone": "+91 9024916345",
+      "roomNo": "C-103",
+      "sharingType": "Four Sharing",
+      "monthlyFee": 15000
+    },
+    {
+      "id": 51,
+      "name": "Rajat Chopra",
+      "course": "B.Sc",
+      "phone": "+91 6690612137",
+      "roomNo": "B-102",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 52,
+      "name": "Bhavya Verma",
+      "course": "M.Com",
+      "phone": "+91 8312207606",
+      "roomNo": "A-117",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 53,
+      "name": "Aarav Kapoor",
+      "course": "B.Tech ECE",
+      "phone": "+91 6045329431",
+      "roomNo": "D-107",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 54,
+      "name": "Kabir Mishra",
+      "course": "M.Com",
+      "phone": "+91 7748201812",
+      "roomNo": "A-107",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 55,
+      "name": "Vivaan Jha",
+      "course": "B.Sc",
+      "phone": "+91 7596520298",
+      "roomNo": "D-115",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 56,
+      "name": "Trisha Choudhary",
+      "course": "BBA",
+      "phone": "+91 7321182250",
+      "roomNo": "D-112",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 57,
+      "name": "Jiya Ghosh",
+      "course": "B.Tech ECE",
+      "phone": "+91 9776595227",
+      "roomNo": "C-103",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 58,
+      "name": "Rajat Rathore",
+      "course": "M.Com",
+      "phone": "+91 6627162777",
+      "roomNo": "B-104",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 59,
+      "name": "Sneha Reddy",
+      "course": "M.Com",
+      "phone": "+91 7219611089",
+      "roomNo": "B-103",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 60,
+      "name": "Tanvi Patel",
+      "course": "LLB",
+      "phone": "+91 8504226323",
+      "roomNo": "C-105",
+      "sharingType": "Four Sharing",
+      "monthlyFee": 15000
+    },
+    {
+      "id": 61,
+      "name": "Parth Nair",
+      "course": "B.Sc",
+      "phone": "+91 8436065361",
+      "roomNo": "D-105",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 62,
+      "name": "Krishna Banerjee",
+      "course": "LLB",
+      "phone": "+91 9856701008",
+      "roomNo": "B-109",
+      "sharingType": "Four Sharing",
+      "monthlyFee": 15000
+    },
+    {
+      "id": 63,
+      "name": "Muskan Chauhan",
+      "course": "LLB",
+      "phone": "+91 8013349071",
+      "roomNo": "A-104",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 64,
+      "name": "Abhishek Kapoor",
+      "course": "B.Tech ME",
+      "phone": "+91 9860990605",
+      "roomNo": "C-106",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 65,
+      "name": "Sakshi Tiwari",
+      "course": "B.Sc",
+      "phone": "+91 7966679613",
+      "roomNo": "C-118",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 66,
+      "name": "Shivani Mehta",
+      "course": "M.Com",
+      "phone": "+91 6738170532",
+      "roomNo": "A-103",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 67,
+      "name": "Aadhya Malhotra",
+      "course": "BCA",
+      "phone": "+91 9690959693",
+      "roomNo": "C-100",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 68,
+      "name": "Rahul Menon",
+      "course": "MBA",
+      "phone": "+91 8465725806",
+      "roomNo": "D-104",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 69,
+      "name": "Lakshya Mehta",
+      "course": "MCA",
+      "phone": "+91 7180798326",
+      "roomNo": "A-119",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 70,
+      "name": "Ishita Chauhan",
+      "course": "B.Com",
+      "phone": "+91 9362535670",
+      "roomNo": "C-102",
+      "sharingType": "Four Sharing",
+      "monthlyFee": 15000
+    },
+    {
+      "id": 71,
+      "name": "Rahul Chatterjee",
+      "course": "B.Tech ME",
+      "phone": "+91 9331602723",
+      "roomNo": "B-109",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 72,
+      "name": "Ankit Choudhary",
+      "course": "BBA",
+      "phone": "+91 9596573751",
+      "roomNo": "C-111",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 73,
+      "name": "Tanya Nair",
+      "course": "MCA",
+      "phone": "+91 6132921268",
+      "roomNo": "A-119",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 74,
+      "name": "Nandini Mukherjee",
+      "course": "B.Com",
+      "phone": "+91 7653863575",
+      "roomNo": "A-114",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 75,
+      "name": "Anika Prasad",
+      "course": "BCA",
+      "phone": "+91 9892957364",
+      "roomNo": "C-103",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 76,
+      "name": "Kunal Mehta",
+      "course": "B.Tech ECE",
+      "phone": "+91 6221011781",
+      "roomNo": "C-114",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 77,
+      "name": "Vihaan Malhotra",
+      "course": "MCA",
+      "phone": "+91 6341334422",
+      "roomNo": "D-108",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 78,
+      "name": "Aman Mishra",
+      "course": "BCA",
+      "phone": "+91 8971308046",
+      "roomNo": "D-105",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 79,
+      "name": "Pranav Gupta",
+      "course": "B.Com",
+      "phone": "+91 9902176038",
+      "roomNo": "D-101",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 80,
+      "name": "Anvi Sinha",
+      "course": "LLB",
+      "phone": "+91 8489609812",
+      "roomNo": "A-104",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 81,
+      "name": "Bhavya Chatterjee",
+      "course": "B.Tech CSE",
+      "phone": "+91 9756595003",
+      "roomNo": "B-101",
+      "sharingType": "Four Sharing",
+      "monthlyFee": 15000
+    },
+    {
+      "id": 82,
+      "name": "Trisha Nair",
+      "course": "BCA",
+      "phone": "+91 8389955763",
+      "roomNo": "A-101",
+      "sharingType": "Four Sharing",
+      "monthlyFee": 15000
+    },
+    {
+      "id": 83,
+      "name": "Deepak Pandey",
+      "course": "B.Com",
+      "phone": "+91 6882226156",
+      "roomNo": "C-101",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 84,
+      "name": "Deepak Kapoor",
+      "course": "BA",
+      "phone": "+91 9747468240",
+      "roomNo": "A-103",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 85,
+      "name": "Aarav Desai",
+      "course": "LLB",
+      "phone": "+91 7782590169",
+      "roomNo": "D-106",
+      "sharingType": "Four Sharing",
+      "monthlyFee": 15000
+    },
+    {
+      "id": 86,
+      "name": "Sneha Agrawal",
+      "course": "BBA",
+      "phone": "+91 6802449520",
+      "roomNo": "C-110",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 87,
+      "name": "Yash Shah",
+      "course": "BA",
+      "phone": "+91 6894263934",
+      "roomNo": "A-114",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 88,
+      "name": "Ankit Agrawal",
+      "course": "B.Tech ME",
+      "phone": "+91 8656811467",
+      "roomNo": "C-104",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 89,
+      "name": "Aditya Jha",
+      "course": "B.Sc",
+      "phone": "+91 9483397692",
+      "roomNo": "B-102",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 90,
+      "name": "Abhishek Saxena",
+      "course": "MBA",
+      "phone": "+91 9259931257",
+      "roomNo": "D-100",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 91,
+      "name": "Siya Mukherjee",
+      "course": "LLB",
+      "phone": "+91 9261827979",
+      "roomNo": "D-100",
+      "sharingType": "Four Sharing",
+      "monthlyFee": 15000
+    },
+    {
+      "id": 92,
+      "name": "Rohan Agrawal",
+      "course": "B.Com",
+      "phone": "+91 6619273719",
+      "roomNo": "B-107",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 93,
+      "name": "Om Chauhan",
+      "course": "BCA",
+      "phone": "+91 6770616285",
+      "roomNo": "C-104",
+      "sharingType": "Four Sharing",
+      "monthlyFee": 15000
+    },
+    {
+      "id": 94,
+      "name": "Jiya Mehta",
+      "course": "B.Sc",
+      "phone": "+91 6408989644",
+      "roomNo": "A-110",
+      "sharingType": "Four Sharing",
+      "monthlyFee": 15000
+    },
+    {
+      "id": 95,
+      "name": "Karan Banerjee",
+      "course": "B.Sc",
+      "phone": "+91 6493873267",
+      "roomNo": "D-119",
+      "sharingType": "Double Sharing",
+      "monthlyFee": 22000
+    },
+    {
+      "id": 96,
+      "name": "Vidhi Sharma",
+      "course": "B.Sc",
+      "phone": "+91 9154613228",
+      "roomNo": "B-114",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 97,
+      "name": "Jiya Tiwari",
+      "course": "B.Tech ECE",
+      "phone": "+91 7345014002",
+      "roomNo": "A-112",
+      "sharingType": "Four Sharing",
+      "monthlyFee": 15000
+    },
+    {
+      "id": 98,
+      "name": "Deepak Sharma",
+      "course": "M.Com",
+      "phone": "+91 9626993661",
+      "roomNo": "A-113",
+      "sharingType": "Single Sharing",
+      "monthlyFee": 30000
+    },
+    {
+      "id": 99,
+      "name": "Rahul Jha",
+      "course": "B.Com",
+      "phone": "+91 7267676082",
+      "roomNo": "B-115",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    },
+    {
+      "id": 100,
+      "name": "Swati Mishra",
+      "course": "B.Tech ME",
+      "phone": "+91 9315104400",
+      "roomNo": "D-101",
+      "sharingType": "Triple Sharing",
+      "monthlyFee": 18000
+    }
+  ]
+}

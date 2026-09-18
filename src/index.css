@@ -1,0 +1,63 @@
+:root {
+  --ink: #101422;
+  --ink-soft: #4b5164;
+  --paper: #ffffff;
+  --line: #e7e5f0;
+  --bg-deep: #0e1122;
+  --bg-deep-2: #1b2140;
+  --accent: #c79a4b;
+  --accent-soft: rgba(199, 154, 75, 0.14);
+  --accent-ink: #7a5a1f;
+  --success: #1f9d6c;
+  --danger: #d5455a;
+  --danger-soft: rgba(213, 69, 90, 0.1);
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --shadow-card: 0 20px 45px -20px rgba(14, 17, 34, 0.35), 0 2px 8px rgba(14, 17, 34, 0.06);
+
+  font-family: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg-deep);
+  color: var(--ink);
+}
+
+#root {
+  min-height: 100svh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Plus Jakarta Sans", system-ui, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+input,
+select {
+  font-family: inherit;
+}
