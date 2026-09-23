@@ -2,14 +2,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 
 const ALL_OPTION = { id: "all", name: "All Students", course: "", isAll: true };
 
-export default function StudentSelect({ students, value, onChange }) {
+export default function StudentSelect({ students, value, onChange, allowAll = true, label = "Student", placeholder = "Search or select a student…" }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [highlight, setHighlight] = useState(0);
   const rootRef = useRef(null);
   const inputRef = useRef(null);
 
-  const options = useMemo(() => [ALL_OPTION, ...students], [students]);
+  const options = useMemo(() => (allowAll ? [ALL_OPTION, ...students] : students), [students, allowAll]);
 
   const selected = useMemo(
     () => options.find((o) => String(o.id) === String(value)) || null,
@@ -35,9 +35,10 @@ export default function StudentSelect({ students, value, onChange }) {
     return () => document.removeEventListener("mousedown", onClickOutside);
   }, []);
 
-  useEffect(() => {
+  function openList() {
+    setOpen(true);
     setHighlight(0);
-  }, [query, open]);
+  }
 
   function selectOption(opt) {
     onChange(opt.id);
@@ -45,9 +46,14 @@ export default function StudentSelect({ students, value, onChange }) {
     setOpen(false);
   }
 
+  function handleQueryChange(v) {
+    setQuery(v);
+    setHighlight(0);
+  }
+
   function handleKeyDown(e) {
     if (!open && (e.key === "ArrowDown" || e.key === "Enter")) {
-      setOpen(true);
+      openList();
       return;
     }
     if (!open) return;
@@ -72,7 +78,7 @@ export default function StudentSelect({ students, value, onChange }) {
   return (
     <div className="combobox" ref={rootRef}>
       <label className="field-label" htmlFor="student-search">
-        Student
+        {label}
       </label>
       <div className={`combobox-input-wrap ${open ? "is-open" : ""}`}>
         <input
@@ -81,18 +87,18 @@ export default function StudentSelect({ students, value, onChange }) {
           className="combobox-input"
           type="text"
           autoComplete="off"
-          placeholder="Search or select a student…"
+          placeholder={placeholder}
           value={displayValue}
-          onFocus={() => setOpen(true)}
-          onClick={() => setOpen(true)}
-          onChange={(e) => setQuery(e.target.value)}
+          onFocus={openList}
+          onClick={openList}
+          onChange={(e) => handleQueryChange(e.target.value)}
           onKeyDown={handleKeyDown}
         />
         <button
           type="button"
           className="combobox-toggle"
           aria-label="Toggle student list"
-          onClick={() => setOpen((o) => !o)}
+          onClick={() => (open ? setOpen(false) : openList())}
         >
           <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
             <path d="M5 8l5 5 5-5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />

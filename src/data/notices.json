@@ -1,0 +1,39 @@
+{
+  "notices": [
+    {
+      "id": 1,
+      "title": "Hostel Fee Due Reminder — September",
+      "body": "Students with pending September hostel fees are requested to clear dues at the accounts office by 30th September to avoid a late fee.",
+      "category": "Fee",
+      "postedOn": "2026-09-15"
+    },
+    {
+      "id": 2,
+      "title": "Water Supply Interruption",
+      "body": "Water supply on Floors A & B will be interrupted on 25th September from 10 AM to 2 PM for tank cleaning.",
+      "category": "Maintenance",
+      "postedOn": "2026-09-20"
+    },
+    {
+      "id": 3,
+      "title": "Diwali Vacation Schedule",
+      "body": "Hostel will remain open during Diwali break for students who wish to stay. Please inform the warden by 1st October if you are leaving for vacation.",
+      "category": "General",
+      "postedOn": "2026-09-18"
+    },
+    {
+      "id": 4,
+      "title": "Mess Feedback Session",
+      "body": "A mess committee meeting will be held in the common hall this Saturday at 6 PM to discuss the weekly menu. All are welcome.",
+      "category": "Mess",
+      "postedOn": "2026-09-16"
+    },
+    {
+      "id": 5,
+      "title": "Wifi Router Upgrade Completed",
+      "body": "Wifi routers on all floors have been upgraded. Report any connectivity issues to the warden's office.",
+      "category": "Maintenance",
+      "postedOn": "2026-09-10"
+    }
+  ]
+}

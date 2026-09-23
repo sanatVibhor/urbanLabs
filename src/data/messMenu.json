@@ -1,0 +1,67 @@
+{
+  "messMenu": [
+    {
+      "day": "Monday",
+      "meals": {
+        "Breakfast": "Poha, Boiled Eggs, Tea",
+        "Lunch": "Rajma, Rice, Roti, Salad",
+        "Snacks": "Samosa, Tea",
+        "Dinner": "Paneer Butter Masala, Roti, Dal"
+      }
+    },
+    {
+      "day": "Tuesday",
+      "meals": {
+        "Breakfast": "Idli Sambar, Chutney",
+        "Lunch": "Chole, Rice, Roti, Curd",
+        "Snacks": "Bread Pakora, Tea",
+        "Dinner": "Mix Veg, Roti, Khichdi"
+      }
+    },
+    {
+      "day": "Wednesday",
+      "meals": {
+        "Breakfast": "Aloo Paratha, Curd, Pickle",
+        "Lunch": "Dal Fry, Rice, Roti, Bhindi",
+        "Snacks": "Biscuits, Coffee",
+        "Dinner": "Egg Curry, Roti, Rice"
+      }
+    },
+    {
+      "day": "Thursday",
+      "meals": {
+        "Breakfast": "Upma, Banana, Tea",
+        "Lunch": "Kadhi Pakora, Rice, Roti",
+        "Snacks": "Sandwich, Tea",
+        "Dinner": "Chicken Curry, Roti, Rice"
+      }
+    },
+    {
+      "day": "Friday",
+      "meals": {
+        "Breakfast": "Chola Bhatura",
+        "Lunch": "Rajma, Rice, Roti, Salad",
+        "Snacks": "Pakora, Tea",
+        "Dinner": "Soya Chaap, Roti, Dal"
+      }
+    },
+    {
+      "day": "Saturday",
+      "meals": {
+        "Breakfast": "Bread Omelette, Tea",
+        "Lunch": "Veg Biryani, Raita, Papad",
+        "Snacks": "Momos, Tea",
+        "Dinner": "Paneer Bhurji, Roti, Rice"
+      }
+    },
+    {
+      "day": "Sunday",
+      "meals": {
+        "Breakfast": "Chhole Bhature, Lassi",
+        "Lunch": "Chicken Curry, Rice, Roti, Salad",
+        "Snacks": "Ice Cream",
+        "Dinner": "Veg Pulao, Raita, Papad"
+      }
+    }
+  ]
+}

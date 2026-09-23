@@ -1,0 +1,180 @@
+{
+  "complaints": [
+    {
+      "id": 1,
+      "studentId": 83,
+      "studentName": "Gaurav Singh",
+      "roomNo": "D-102",
+      "category": "Electrical",
+      "title": "Power socket sparking",
+      "priority": "High",
+      "status": "Open",
+      "raisedOn": "2026-08-20"
+    },
+    {
+      "id": 2,
+      "studentId": 87,
+      "studentName": "Abhishek Jha",
+      "roomNo": "D-101",
+      "category": "Electrical",
+      "title": "Frequent power trips",
+      "priority": "Medium",
+      "status": "Resolved",
+      "raisedOn": "2026-08-13"
+    },
+    {
+      "id": 3,
+      "studentId": 62,
+      "studentName": "Yash Reddy",
+      "roomNo": "C-106",
+      "category": "Water Supply",
+      "title": "Water tank needs cleaning",
+      "priority": "Low",
+      "status": "Open",
+      "raisedOn": "2026-08-28"
+    },
+    {
+      "id": 4,
+      "studentId": 11,
+      "studentName": "Priya Kapoor",
+      "roomNo": "B-105",
+      "category": "Water Supply",
+      "title": "Water tank needs cleaning",
+      "priority": "High",
+      "status": "In Progress",
+      "raisedOn": "2026-09-22"
+    },
+    {
+      "id": 5,
+      "studentId": 60,
+      "studentName": "Atharv Kumar",
+      "roomNo": "C-106",
+      "category": "Water Supply",
+      "title": "Water tank needs cleaning",
+      "priority": "High",
+      "status": "Open",
+      "raisedOn": "2026-08-18"
+    },
+    {
+      "id": 6,
+      "studentId": 89,
+      "studentName": "Pranav Verma",
+      "roomNo": "D-101",
+      "category": "Wifi / Internet",
+      "title": "Internet very slow",
+      "priority": "High",
+      "status": "Open",
+      "raisedOn": "2026-09-04"
+    },
+    {
+      "id": 7,
+      "studentId": 87,
+      "studentName": "Abhishek Jha",
+      "roomNo": "D-101",
+      "category": "Furniture",
+      "title": "Broken chair",
+      "priority": "Medium",
+      "status": "Open",
+      "raisedOn": "2026-08-27"
+    },
+    {
+      "id": 8,
+      "studentId": 34,
+      "studentName": "Pari Patel",
+      "roomNo": "A-108",
+      "category": "Electrical",
+      "title": "Room light not working",
+      "priority": "Low",
+      "status": "Open",
+      "raisedOn": "2026-09-08"
+    },
+    {
+      "id": 9,
+      "studentId": 4,
+      "studentName": "Khushi Patel",
+      "roomNo": "A-102",
+      "category": "Furniture",
+      "title": "Cupboard door not closing",
+      "priority": "Low",
+      "status": "Open",
+      "raisedOn": "2026-08-15"
+    },
+    {
+      "id": 10,
+      "studentId": 73,
+      "studentName": "Vishal Iyer",
+      "roomNo": "C-109",
+      "category": "Water Supply",
+      "title": "Water tank needs cleaning",
+      "priority": "Low",
+      "status": "Open",
+      "raisedOn": "2026-09-12"
+    },
+    {
+      "id": 11,
+      "studentId": 43,
+      "studentName": "Aadhya Desai",
+      "roomNo": "B-102",
+      "category": "Electrical",
+      "title": "Frequent power trips",
+      "priority": "Medium",
+      "status": "Open",
+      "raisedOn": "2026-09-01"
+    },
+    {
+      "id": 12,
+      "studentId": 85,
+      "studentName": "Rajesh Joshi",
+      "roomNo": "C-104",
+      "category": "Other",
+      "title": "Pest control needed",
+      "priority": "High",
+      "status": "Open",
+      "raisedOn": "2026-09-17"
+    },
+    {
+      "id": 13,
+      "studentId": 33,
+      "studentName": "Sneha Shah",
+      "roomNo": "A-108",
+      "category": "Electrical",
+      "title": "Room light not working",
+      "priority": "Medium",
+      "status": "Open",
+      "raisedOn": "2026-08-30"
+    },
+    {
+      "id": 14,
+      "studentId": 62,
+      "studentName": "Yash Reddy",
+      "roomNo": "C-106",
+      "category": "Water Supply",
+      "title": "No water in the morning",
+      "priority": "Low",
+      "status": "Resolved",
+      "raisedOn": "2026-09-02"
+    },
+    {
+      "id": 15,
+      "studentId": 61,
+      "studentName": "Deepak Rao",
+      "roomNo": "C-106",
+      "category": "Electrical",
+      "title": "Power socket sparking",
+      "priority": "Medium",
+      "status": "Open",
+      "raisedOn": "2026-09-13"
+    },
+    {
+      "id": 16,
+      "studentId": 33,
+      "studentName": "Sneha Shah",
+      "roomNo": "A-108",
+      "category": "Electrical",
+      "title": "Fan making noise",
+      "priority": "High",
+      "status": "In Progress",
+      "raisedOn": "2026-08-25"
+    }
+  ]
+}

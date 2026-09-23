@@ -40,7 +40,7 @@ export default function PreviewTable({ bills, onDownload, downloading, progress 
       )}
 
       <div className="table-wrap">
-        <table className="preview-table">
+        <table className="data-table">
           <thead>
             <tr>
               <th>#</th>
