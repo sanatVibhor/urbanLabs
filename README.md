@@ -1,8 +1,9 @@
 # Urban Nest — Hostel Management System
 
-A React app for running the day-to-day admin of Urban Nest hostel: student
-records, room occupancy, fee billing, mess menu, complaints, and a notice
-board. No login yet (planned for later) — it's an open admin console for now.
+A React app for running the day-to-day admin of Urban Nest, a girls' hostel:
+student records, room occupancy, fee billing, mess menu, complaints, and a
+notice board. No login yet (planned for later) — it's an open admin console
+for now.
 
 ## Run it
 
@@ -16,42 +17,49 @@ Open the printed local URL (e.g. `http://localhost:5173`) in a browser.
 ## Modules
 
 - **Dashboard** — student count, bed occupancy, pending dues, open
-  complaints, today's mess menu, wing occupancy, and recent notices at a
-  glance.
-- **Students** — searchable/filterable roster (by wing, dues status, name,
-  room, course, phone). Each student has a full profile page: contact,
-  guardian, room/wing/floor, blood group, joining date, dues status, and
-  any complaints they've raised. A "Generate Bill" button on the profile
-  jumps to Billing pre-filled for that student.
-- **Rooms** — all 40 rooms grouped by floor/wing, each showing type,
-  capacity, monthly fee, current occupants (linked to their profiles), and
-  vacant beds.
+  complaints, today's mess menu, floor-wise room occupancy, and recent
+  notices at a glance.
+- **Students** — searchable/filterable roster (by dues status, name, room,
+  course, phone), with **Add Student** and per-row **delete** built in — no
+  need to edit JSON files to manage the real roster. Each student has a full
+  profile page: contact, parent's phone, room/floor, graduating year,
+  registration date, dues status, and any complaints they've raised. A
+  "Generate Bill" button on the profile jumps to Billing pre-filled for that
+  student.
+- **Rooms** — all rooms grouped by floor, each showing type, capacity,
+  monthly fee, current occupants (linked to their profiles), and vacant
+  beds. Occupancy is always computed live from the current student list.
 - **Billing** — generates "Bill of Supply" PDFs matching the hostel's
   original paper invoice format, for one student or in bulk (zipped,
   individual PDFs per student). See details below.
 - **Mess Menu** — the weekly meal plan (Breakfast/Lunch/Snacks/Dinner ×
   7 days), editable inline, with today's row highlighted.
-- **Complaints** — students' maintenance/issue reports with category,
-  priority, and a status you can cycle (Open → In Progress → Resolved).
-  New complaints can be logged against any student.
+- **Complaints** — maintenance/issue reports with category, priority, and a
+  status you can cycle (Open → In Progress → Resolved). New complaints can
+  be logged against any student.
 - **Notice Board** — announcements to students, categorized and dated, with
   the ability to post new ones and delete old ones.
 
 ## Data & persistence
 
-- Mock roster: [src/data/students.json](src/data/students.json) — ~95
-  students with contact, guardian, and room details.
-- Room inventory: [src/data/rooms.json](src/data/rooms.json) — 40 rooms
-  across 4 floors (A/B = Girls Wing, C/D = Boys Wing), each with a fixed
-  type/capacity/fee; students are assigned into real beds with some left
-  vacant for realism.
+- Roster: [src/data/students.json](src/data/students.json) — seeded with the
+  real intake-form responses (name, email, course, graduating year, phone,
+  parent's phone, registration date). Room, floor and monthly fee are
+  assigned to a bed on add; there's no gender field since this is a
+  single-gender hostel.
+- Room inventory: [src/data/rooms.json](src/data/rooms.json) — 12 rooms
+  across 2 floors, each with a fixed type/capacity/fee. Room occupancy is
+  never stored — it's always derived live from which students currently
+  have that `roomNo`, so add/delete stays consistent everywhere (Dashboard,
+  Rooms, Billing) without a separate sync step.
 - Seed data for complaints, notices, and the mess menu live in
-  [src/data/](src/data/) too.
-- There's no backend. Edits made in the app (new complaints, notices, mess
-  menu changes, invoice numbering) are persisted to the browser's
+  [src/data/](src/data/) too. Complaints start empty — there's no fabricated
+  complaint history.
+- There's no backend. All edits (adding/removing students, new complaints,
+  notices, mess menu changes, invoice numbering) persist to the browser's
   `localStorage` via [src/utils/useLocalCollection.js](src/utils/useLocalCollection.js),
-  layered on top of the seed JSON. Student/room records themselves are
-  read-only from the JSON for now — replace the files to change the roster.
+  layered on top of the seed JSON on first load. Clearing site data resets
+  everything back to the seed files.
 
 ## Billing details
 
@@ -73,6 +81,9 @@ Open the printed local URL (e.g. `http://localhost:5173`) in a browser.
   the app frame: sidebar nav on desktop, slide-in drawer on mobile.
 - [src/pages/](src/pages/) — one file per module (Dashboard, Students,
   StudentDetail, Rooms, Billing, MessMenu, Complaints, Notices).
+- [src/pages/Students.jsx](src/pages/Students.jsx) — the roster page; also
+  where Add/Delete Student lives, including the room-vacancy lookup that
+  feeds the "Room" dropdown in the Add form.
 - [src/utils/generateInvoicePdf.js](src/utils/generateInvoicePdf.js) — draws
   the bill layout with jsPDF. Static company/bank info lives at the top of
   this file.

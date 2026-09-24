@@ -1,497 +1,88 @@
 {
   "rooms": [
     {
-      "roomNo": "A-101",
-      "floor": "A",
-      "wing": "Girls Wing",
+      "roomNo": "F1-101",
+      "floor": "Floor 1",
       "type": "Four Sharing",
       "capacity": 4,
-      "monthlyFee": 15000,
-      "occupantIds": [
-        35,
-        36,
-        37,
-        38
-      ]
+      "monthlyFee": 15000
     },
     {
-      "roomNo": "A-102",
-      "floor": "A",
-      "wing": "Girls Wing",
+      "roomNo": "F1-102",
+      "floor": "Floor 1",
       "type": "Four Sharing",
       "capacity": 4,
-      "monthlyFee": 15000,
-      "occupantIds": [
-        1,
-        2,
-        3,
-        4
-      ]
+      "monthlyFee": 15000
     },
     {
-      "roomNo": "A-103",
-      "floor": "A",
-      "wing": "Girls Wing",
-      "type": "Four Sharing",
-      "capacity": 4,
-      "monthlyFee": 15000,
-      "occupantIds": [
-        24,
-        25,
-        26,
-        27
-      ]
-    },
-    {
-      "roomNo": "A-104",
-      "floor": "A",
-      "wing": "Girls Wing",
+      "roomNo": "F1-103",
+      "floor": "Floor 1",
       "type": "Triple Sharing",
       "capacity": 3,
-      "monthlyFee": 18000,
-      "occupantIds": [
-        19,
-        20,
-        21
-      ]
+      "monthlyFee": 18000
     },
     {
-      "roomNo": "A-105",
-      "floor": "A",
-      "wing": "Girls Wing",
+      "roomNo": "F1-104",
+      "floor": "Floor 1",
       "type": "Triple Sharing",
       "capacity": 3,
-      "monthlyFee": 18000,
-      "occupantIds": [
-        39,
-        40,
-        41
-      ]
+      "monthlyFee": 18000
     },
     {
-      "roomNo": "A-106",
-      "floor": "A",
-      "wing": "Girls Wing",
-      "type": "Triple Sharing",
-      "capacity": 3,
-      "monthlyFee": 18000,
-      "occupantIds": [
-        31,
-        32
-      ]
-    },
-    {
-      "roomNo": "A-107",
-      "floor": "A",
-      "wing": "Girls Wing",
+      "roomNo": "F1-105",
+      "floor": "Floor 1",
       "type": "Double Sharing",
       "capacity": 2,
-      "monthlyFee": 22000,
-      "occupantIds": [
-        22,
-        23
-      ]
+      "monthlyFee": 22000
     },
     {
-      "roomNo": "A-108",
-      "floor": "A",
-      "wing": "Girls Wing",
+      "roomNo": "F1-106",
+      "floor": "Floor 1",
+      "type": "Single Sharing",
+      "capacity": 1,
+      "monthlyFee": 30000
+    },
+    {
+      "roomNo": "F2-201",
+      "floor": "Floor 2",
+      "type": "Four Sharing",
+      "capacity": 4,
+      "monthlyFee": 15000
+    },
+    {
+      "roomNo": "F2-202",
+      "floor": "Floor 2",
+      "type": "Four Sharing",
+      "capacity": 4,
+      "monthlyFee": 15000
+    },
+    {
+      "roomNo": "F2-203",
+      "floor": "Floor 2",
+      "type": "Triple Sharing",
+      "capacity": 3,
+      "monthlyFee": 18000
+    },
+    {
+      "roomNo": "F2-204",
+      "floor": "Floor 2",
+      "type": "Triple Sharing",
+      "capacity": 3,
+      "monthlyFee": 18000
+    },
+    {
+      "roomNo": "F2-205",
+      "floor": "Floor 2",
       "type": "Double Sharing",
       "capacity": 2,
-      "monthlyFee": 22000,
-      "occupantIds": [
-        33,
-        34
-      ]
+      "monthlyFee": 22000
     },
     {
-      "roomNo": "A-109",
-      "floor": "A",
-      "wing": "Girls Wing",
+      "roomNo": "F2-206",
+      "floor": "Floor 2",
       "type": "Single Sharing",
       "capacity": 1,
-      "monthlyFee": 30000,
-      "occupantIds": [
-        42
-      ]
-    },
-    {
-      "roomNo": "A-110",
-      "floor": "A",
-      "wing": "Girls Wing",
-      "type": "Single Sharing",
-      "capacity": 1,
-      "monthlyFee": 30000,
-      "occupantIds": []
-    },
-    {
-      "roomNo": "B-101",
-      "floor": "B",
-      "wing": "Girls Wing",
-      "type": "Four Sharing",
-      "capacity": 4,
-      "monthlyFee": 15000,
-      "occupantIds": [
-        14,
-        15,
-        16
-      ]
-    },
-    {
-      "roomNo": "B-102",
-      "floor": "B",
-      "wing": "Girls Wing",
-      "type": "Four Sharing",
-      "capacity": 4,
-      "monthlyFee": 15000,
-      "occupantIds": [
-        43,
-        44,
-        45
-      ]
-    },
-    {
-      "roomNo": "B-103",
-      "floor": "B",
-      "wing": "Girls Wing",
-      "type": "Four Sharing",
-      "capacity": 4,
-      "monthlyFee": 15000,
-      "occupantIds": [
-        46,
-        47,
-        48
-      ]
-    },
-    {
-      "roomNo": "B-104",
-      "floor": "B",
-      "wing": "Girls Wing",
-      "type": "Triple Sharing",
-      "capacity": 3,
-      "monthlyFee": 18000,
-      "occupantIds": [
-        28,
-        29,
-        30
-      ]
-    },
-    {
-      "roomNo": "B-105",
-      "floor": "B",
-      "wing": "Girls Wing",
-      "type": "Triple Sharing",
-      "capacity": 3,
-      "monthlyFee": 18000,
-      "occupantIds": [
-        11,
-        12,
-        13
-      ]
-    },
-    {
-      "roomNo": "B-106",
-      "floor": "B",
-      "wing": "Girls Wing",
-      "type": "Triple Sharing",
-      "capacity": 3,
-      "monthlyFee": 18000,
-      "occupantIds": [
-        7,
-        8,
-        9
-      ]
-    },
-    {
-      "roomNo": "B-107",
-      "floor": "B",
-      "wing": "Girls Wing",
-      "type": "Double Sharing",
-      "capacity": 2,
-      "monthlyFee": 22000,
-      "occupantIds": [
-        17,
-        18
-      ]
-    },
-    {
-      "roomNo": "B-108",
-      "floor": "B",
-      "wing": "Girls Wing",
-      "type": "Double Sharing",
-      "capacity": 2,
-      "monthlyFee": 22000,
-      "occupantIds": [
-        5,
-        6
-      ]
-    },
-    {
-      "roomNo": "B-109",
-      "floor": "B",
-      "wing": "Girls Wing",
-      "type": "Single Sharing",
-      "capacity": 1,
-      "monthlyFee": 30000,
-      "occupantIds": []
-    },
-    {
-      "roomNo": "B-110",
-      "floor": "B",
-      "wing": "Girls Wing",
-      "type": "Single Sharing",
-      "capacity": 1,
-      "monthlyFee": 30000,
-      "occupantIds": [
-        10
-      ]
-    },
-    {
-      "roomNo": "C-101",
-      "floor": "C",
-      "wing": "Boys Wing",
-      "type": "Four Sharing",
-      "capacity": 4,
-      "monthlyFee": 15000,
-      "occupantIds": [
-        54,
-        55,
-        56
-      ]
-    },
-    {
-      "roomNo": "C-102",
-      "floor": "C",
-      "wing": "Boys Wing",
-      "type": "Four Sharing",
-      "capacity": 4,
-      "monthlyFee": 15000,
-      "occupantIds": [
-        57,
-        58,
-        59
-      ]
-    },
-    {
-      "roomNo": "C-103",
-      "floor": "C",
-      "wing": "Boys Wing",
-      "type": "Four Sharing",
-      "capacity": 4,
-      "monthlyFee": 15000,
-      "occupantIds": [
-        77,
-        78,
-        79,
-        80
-      ]
-    },
-    {
-      "roomNo": "C-104",
-      "floor": "C",
-      "wing": "Boys Wing",
-      "type": "Triple Sharing",
-      "capacity": 3,
-      "monthlyFee": 18000,
-      "occupantIds": [
-        85,
-        86
-      ]
-    },
-    {
-      "roomNo": "C-105",
-      "floor": "C",
-      "wing": "Boys Wing",
-      "type": "Triple Sharing",
-      "capacity": 3,
-      "monthlyFee": 18000,
-      "occupantIds": [
-        90,
-        91,
-        92
-      ]
-    },
-    {
-      "roomNo": "C-106",
-      "floor": "C",
-      "wing": "Boys Wing",
-      "type": "Triple Sharing",
-      "capacity": 3,
-      "monthlyFee": 18000,
-      "occupantIds": [
-        60,
-        61,
-        62
-      ]
-    },
-    {
-      "roomNo": "C-107",
-      "floor": "C",
-      "wing": "Boys Wing",
-      "type": "Double Sharing",
-      "capacity": 2,
-      "monthlyFee": 22000,
-      "occupantIds": [
-        63,
-        64
-      ]
-    },
-    {
-      "roomNo": "C-108",
-      "floor": "C",
-      "wing": "Boys Wing",
-      "type": "Double Sharing",
-      "capacity": 2,
-      "monthlyFee": 22000,
-      "occupantIds": [
-        75,
-        76
-      ]
-    },
-    {
-      "roomNo": "C-109",
-      "floor": "C",
-      "wing": "Boys Wing",
-      "type": "Single Sharing",
-      "capacity": 1,
-      "monthlyFee": 30000,
-      "occupantIds": [
-        73
-      ]
-    },
-    {
-      "roomNo": "C-110",
-      "floor": "C",
-      "wing": "Boys Wing",
-      "type": "Single Sharing",
-      "capacity": 1,
-      "monthlyFee": 30000,
-      "occupantIds": [
-        69
-      ]
-    },
-    {
-      "roomNo": "D-101",
-      "floor": "D",
-      "wing": "Boys Wing",
-      "type": "Four Sharing",
-      "capacity": 4,
-      "monthlyFee": 15000,
-      "occupantIds": [
-        87,
-        88,
-        89
-      ]
-    },
-    {
-      "roomNo": "D-102",
-      "floor": "D",
-      "wing": "Boys Wing",
-      "type": "Four Sharing",
-      "capacity": 4,
-      "monthlyFee": 15000,
-      "occupantIds": [
-        81,
-        82,
-        83,
-        84
-      ]
-    },
-    {
-      "roomNo": "D-103",
-      "floor": "D",
-      "wing": "Boys Wing",
-      "type": "Four Sharing",
-      "capacity": 4,
-      "monthlyFee": 15000,
-      "occupantIds": [
-        70,
-        71,
-        72
-      ]
-    },
-    {
-      "roomNo": "D-104",
-      "floor": "D",
-      "wing": "Boys Wing",
-      "type": "Triple Sharing",
-      "capacity": 3,
-      "monthlyFee": 18000,
-      "occupantIds": [
-        93,
-        94,
-        95
-      ]
-    },
-    {
-      "roomNo": "D-105",
-      "floor": "D",
-      "wing": "Boys Wing",
-      "type": "Triple Sharing",
-      "capacity": 3,
-      "monthlyFee": 18000,
-      "occupantIds": [
-        49,
-        50
-      ]
-    },
-    {
-      "roomNo": "D-106",
-      "floor": "D",
-      "wing": "Boys Wing",
-      "type": "Triple Sharing",
-      "capacity": 3,
-      "monthlyFee": 18000,
-      "occupantIds": [
-        51,
-        52,
-        53
-      ]
-    },
-    {
-      "roomNo": "D-107",
-      "floor": "D",
-      "wing": "Boys Wing",
-      "type": "Double Sharing",
-      "capacity": 2,
-      "monthlyFee": 22000,
-      "occupantIds": [
-        67,
-        68
-      ]
-    },
-    {
-      "roomNo": "D-108",
-      "floor": "D",
-      "wing": "Boys Wing",
-      "type": "Double Sharing",
-      "capacity": 2,
-      "monthlyFee": 22000,
-      "occupantIds": [
-        65
-      ]
-    },
-    {
-      "roomNo": "D-109",
-      "floor": "D",
-      "wing": "Boys Wing",
-      "type": "Single Sharing",
-      "capacity": 1,
-      "monthlyFee": 30000,
-      "occupantIds": [
-        66
-      ]
-    },
-    {
-      "roomNo": "D-110",
-      "floor": "D",
-      "wing": "Boys Wing",
-      "type": "Single Sharing",
-      "capacity": 1,
-      "monthlyFee": 30000,
-      "occupantIds": [
-        74
-      ]
+      "monthlyFee": 30000
     }
   ]
 }

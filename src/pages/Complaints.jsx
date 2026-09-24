@@ -1,11 +1,10 @@
 import { useMemo, useState } from "react";
-import studentsData from "../data/students.json";
+import studentsSeed from "../data/students.json";
 import complaintsSeed from "../data/complaints.json";
 import StudentSelect from "../components/StudentSelect";
 import Badge from "../components/Badge";
 import { useLocalCollection } from "../utils/useLocalCollection";
 
-const students = studentsData.students;
 const CATEGORIES = ["Electrical", "Plumbing", "Wifi / Internet", "Furniture", "Housekeeping", "Water Supply", "Other"];
 const STATUSES = ["Open", "In Progress", "Resolved"];
 const STATUS_FILTERS = ["All", ...STATUSES];
@@ -18,6 +17,7 @@ function todayIso() {
 }
 
 export default function Complaints() {
+  const [students] = useLocalCollection("students", studentsSeed.students);
   const [complaints, setComplaints] = useLocalCollection("complaints", complaintsSeed.complaints);
   const [statusFilter, setStatusFilter] = useState("All");
   const [showForm, setShowForm] = useState(false);

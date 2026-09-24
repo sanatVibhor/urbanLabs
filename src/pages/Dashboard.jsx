@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
-import studentsData from "../data/students.json";
+import studentsSeed from "../data/students.json";
 import roomsData from "../data/rooms.json";
-import notices from "../data/notices.json";
+import noticesSeed from "../data/notices.json";
 import messMenuSeed from "../data/messMenu.json";
 import complaintsSeed from "../data/complaints.json";
 import StatCard from "../components/StatCard";
@@ -9,16 +9,16 @@ import Badge from "../components/Badge";
 import { useLocalCollection } from "../utils/useLocalCollection";
 import { formatCurrency } from "../utils/numberToWords";
 
-const students = studentsData.students;
 const rooms = roomsData.rooms;
 
 export default function Dashboard() {
+  const [students] = useLocalCollection("students", studentsSeed.students);
   const [complaints] = useLocalCollection("complaints", complaintsSeed.complaints);
-  const [notes] = useLocalCollection("notices", notices.notices);
+  const [notes] = useLocalCollection("notices", noticesSeed.notices);
   const [messMenu] = useLocalCollection("messMenu", messMenuSeed.messMenu);
 
   const totalBeds = rooms.reduce((s, r) => s + r.capacity, 0);
-  const occupiedBeds = rooms.reduce((s, r) => s + r.occupantIds.length, 0);
+  const occupiedBeds = students.length;
   const dueStudents = students.filter((s) => s.duesStatus !== "Paid");
   const dueAmount = dueStudents.reduce((sum, s) => sum + s.monthlyFee, 0);
   const openComplaints = complaints.filter((c) => c.status !== "Resolved").length;
@@ -26,15 +26,13 @@ export default function Dashboard() {
   const todayName = new Date().toLocaleDateString("en-US", { weekday: "long" });
   const todayMenu = messMenu.find((m) => m.day === todayName) || messMenu[0];
 
-  const girlsBeds = rooms.filter((r) => r.wing === "Girls Wing");
-  const boysBeds = rooms.filter((r) => r.wing === "Boys Wing");
-  const wingOccupancy = (list) => {
-    const cap = list.reduce((s, r) => s + r.capacity, 0);
-    const occ = list.reduce((s, r) => s + r.occupantIds.length, 0);
+  const floors = [...new Set(rooms.map((r) => r.floor))].sort();
+  const floorOccupancy = (floor) => {
+    const floorRooms = rooms.filter((r) => r.floor === floor);
+    const cap = floorRooms.reduce((s, r) => s + r.capacity, 0);
+    const occ = students.filter((s) => s.floor === floor).length;
     return { cap, occ, pct: cap ? Math.round((occ / cap) * 100) : 0 };
   };
-  const girlsStats = wingOccupancy(girlsBeds);
-  const boysStats = wingOccupancy(boysBeds);
 
   const recentNotices = [...notes]
     .sort((a, b) => new Date(b.postedOn) - new Date(a.postedOn))
@@ -48,7 +46,7 @@ export default function Dashboard() {
       </div>
 
       <div className="stat-grid">
-        <StatCard label="Total Students" value={students.length} sub={`${rooms.length} rooms across 4 floors`} />
+        <StatCard label="Total Students" value={students.length} sub={`${rooms.length} rooms across ${floors.length} floors`} />
         <StatCard
           label="Bed Occupancy"
           value={`${occupiedBeds}/${totalBeds}`}
@@ -93,31 +91,30 @@ export default function Dashboard() {
         <section className="card">
           <div className="card-header">
             <div>
-              <h2>Wing Occupancy</h2>
-              <p className="muted">Beds filled by wing</p>
+              <h2>Room Occupancy</h2>
+              <p className="muted">Beds filled by floor</p>
             </div>
             <Link to="/rooms" className="link">
               View rooms →
             </Link>
           </div>
-          <div className="occupancy-row">
-            <div className="occupancy-label">
-              <span>Girls Wing</span>
-              <span>{girlsStats.occ}/{girlsStats.cap}</span>
-            </div>
-            <div className="occupancy-track">
-              <div className="occupancy-fill" style={{ width: `${girlsStats.pct}%` }} />
-            </div>
-          </div>
-          <div className="occupancy-row">
-            <div className="occupancy-label">
-              <span>Boys Wing</span>
-              <span>{boysStats.occ}/{boysStats.cap}</span>
-            </div>
-            <div className="occupancy-track">
-              <div className="occupancy-fill occupancy-fill--alt" style={{ width: `${boysStats.pct}%` }} />
-            </div>
-          </div>
+          {floors.map((floor, i) => {
+            const stats = floorOccupancy(floor);
+            return (
+              <div className="occupancy-row" key={floor}>
+                <div className="occupancy-label">
+                  <span>{floor}</span>
+                  <span>{stats.occ}/{stats.cap}</span>
+                </div>
+                <div className="occupancy-track">
+                  <div
+                    className={`occupancy-fill ${i % 2 ? "occupancy-fill--alt" : ""}`}
+                    style={{ width: `${stats.pct}%` }}
+                  />
+                </div>
+              </div>
+            );
+          })}
         </section>
       </div>
 

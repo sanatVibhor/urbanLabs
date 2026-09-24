@@ -327,6 +327,13 @@
   font-weight: 600;
 }
 
+.row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
 .avatar-dot {
   width: 28px;
   height: 28px;

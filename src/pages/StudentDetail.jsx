@@ -1,16 +1,15 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
-import studentsData from "../data/students.json";
+import studentsSeed from "../data/students.json";
 import complaintsSeed from "../data/complaints.json";
 import Badge from "../components/Badge";
 import { useLocalCollection } from "../utils/useLocalCollection";
 import { formatCurrency } from "../utils/numberToWords";
 import { ChevronLeftIcon } from "../components/Icons";
 
-const students = studentsData.students;
-
 export default function StudentDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const [students] = useLocalCollection("students", studentsSeed.students);
   const [complaints] = useLocalCollection("complaints", complaintsSeed.complaints);
 
   const student = students.find((s) => String(s.id) === String(id));
@@ -37,7 +36,7 @@ export default function StudentDetail() {
           <div className="avatar-lg">{student.name.charAt(0)}</div>
           <div className="profile-header-info">
             <h1>{student.name}</h1>
-            <p className="muted">{student.course} · {student.gender}</p>
+            <p className="muted">{student.course} · Class of {student.graduatingYear}</p>
             <div className="profile-badges">
               <Badge>{student.duesStatus}</Badge>
               <Badge tone="badge-neutral">{student.roomNo} · {student.sharingType}</Badge>
@@ -63,27 +62,23 @@ export default function StudentDetail() {
           </div>
           <div className="profile-field">
             <span className="field-label">Room</span>
-            <span>{student.roomNo} · {student.wing} · Floor {student.floor}</span>
+            <span>{student.roomNo} · {student.floor}</span>
           </div>
           <div className="profile-field">
             <span className="field-label">Monthly Fee</span>
             <span>₹{formatCurrency(student.monthlyFee)}</span>
           </div>
           <div className="profile-field">
-            <span className="field-label">Hometown</span>
-            <span>{student.city}</span>
+            <span className="field-label">Graduating Year</span>
+            <span>{student.graduatingYear}</span>
           </div>
           <div className="profile-field">
-            <span className="field-label">Blood Group</span>
-            <span>{student.bloodGroup}</span>
+            <span className="field-label">Registered On</span>
+            <span>{student.registeredOn}</span>
           </div>
           <div className="profile-field">
-            <span className="field-label">Joined</span>
-            <span>{student.joiningDate}</span>
-          </div>
-          <div className="profile-field">
-            <span className="field-label">Guardian</span>
-            <span>{student.guardianName} · {student.guardianPhone}</span>
+            <span className="field-label">Parent's Phone</span>
+            <span>{student.guardianPhone}</span>
           </div>
         </div>
       </div>

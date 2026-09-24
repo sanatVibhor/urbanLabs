@@ -1,16 +1,16 @@
 import { useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
-import studentsData from "../data/students.json";
+import studentsSeed from "../data/students.json";
 import BillingForm from "../components/BillingForm";
 import PreviewTable from "../components/PreviewTable";
 import { buildPreviewBills, finalizeBills } from "../utils/buildBill";
 import { downloadInvoicePdf } from "../utils/generateInvoicePdf";
 import { downloadBulkInvoicesZip } from "../utils/bulkInvoicePdf";
 import { currentMonthValue, parseMonthInput, todayIso } from "../utils/formatDate";
-
-const students = studentsData.students;
+import { useLocalCollection } from "../utils/useLocalCollection";
 
 export default function Billing() {
+  const [students] = useLocalCollection("students", studentsSeed.students);
   const location = useLocation();
   const preselectId = location.state?.studentId;
   const preselectStudent = preselectId
@@ -34,7 +34,7 @@ export default function Billing() {
     if (selectedId === "all") return students;
     const s = students.find((st) => String(st.id) === String(selectedId));
     return s ? [s] : [];
-  }, [selectedId]);
+  }, [selectedId, students]);
 
   function handleStudentChange(id) {
     setSelectedId(id);
