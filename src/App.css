@@ -322,6 +322,251 @@
   text-align: right;
 }
 
+/* ---------- billing cycle note + banner ---------- */
+.form-actions--split {
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+
+.cycle-note {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.cycle-note strong {
+  color: var(--accent-ink);
+}
+
+.cycle-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-md);
+  background: var(--accent-soft);
+  border: 1px solid rgba(59, 90, 40, 0.28);
+  color: var(--accent-ink);
+}
+
+.cycle-banner svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.cycle-banner-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.cycle-banner-detail {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 3px;
+}
+
+/* ---------- on-screen bill (mirrors the PDF) ---------- */
+.bill-scroll {
+  overflow-x: auto;
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.bill-paper {
+  min-width: 620px;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 30px 28px 24px;
+  background: #fff;
+  color: #000;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  box-shadow: 0 1px 2px rgba(30, 42, 22, 0.08), 0 12px 24px -16px rgba(30, 42, 22, 0.35);
+}
+
+.bill-title {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #000;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.bill-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  border: 1px solid #000;
+}
+
+.bill-table th,
+.bill-table td {
+  border-left: 1px solid #000;
+  border-right: 1px solid #000;
+  padding: 3px 7px;
+  vertical-align: top;
+  text-align: left;
+  font-weight: 400;
+  color: #000;
+}
+
+.bill-table th {
+  font-weight: 700;
+  text-align: center;
+}
+
+.bill-table th.left {
+  text-align: left;
+}
+
+.bill-table thead th {
+  border-bottom: 1px solid #000;
+}
+
+.bill-table tr.rule > * {
+  border-top: 1px solid #000;
+}
+
+.bill-table .center {
+  text-align: center;
+}
+
+.bill-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.bill-party {
+  display: flex;
+  flex-direction: column;
+  padding: 2px 0 20px;
+}
+
+.bill-gap {
+  margin-top: 14px;
+}
+
+.bill-address {
+  display: flex;
+  gap: 6px;
+}
+
+.bill-desc-head th {
+  padding-top: 20px;
+}
+
+.bill-being td {
+  padding-top: 18px;
+  padding-bottom: 12px;
+}
+
+.bill-item.is-last td {
+  padding-bottom: 20px;
+}
+
+.bill-total td {
+  padding-top: 12px;
+}
+
+.bill-bank {
+  margin: 0;
+  padding: 26px 0 30px;
+  font-weight: 700;
+}
+
+.bill-bank div {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+}
+
+.bill-bank dd {
+  margin: 0;
+}
+
+.bill-closing {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: 16px;
+  min-height: 190px;
+  padding: 10px 0 8px;
+}
+
+.bill-words {
+  margin-top: 12px;
+}
+
+.bill-sign {
+  display: flex;
+  flex-direction: column;
+}
+
+.bill-eoe {
+  margin-bottom: 18px;
+}
+
+.bill-for {
+  align-self: flex-end;
+}
+
+.bill-signatory {
+  margin-top: auto;
+  align-self: flex-end;
+  text-align: center;
+  padding-right: 10px;
+}
+
+.bill-footer {
+  text-align: center;
+  font-size: 11.5px;
+  margin-top: 14px;
+}
+
+.bill-thanks {
+  text-align: center;
+  font-size: 11.5px;
+  font-style: italic;
+  margin-top: 8px;
+}
+
+/* ---------- bill pop-up (bulk review) ---------- */
+.bill-dialog {
+  width: min(900px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-lg);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 60px -20px rgba(21, 34, 13, 0.5);
+}
+
+.bill-dialog::backdrop {
+  background: rgba(21, 34, 13, 0.55);
+}
+
+.bill-dialog-body {
+  padding: 22px;
+}
+
+.bill-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.bill-dialog-header h2 {
+  font-size: 19px;
+}
+
 /* ---------- mobile ---------- */
 @media (max-width: 640px) {
   .card {
@@ -339,6 +584,57 @@
 
   .preview-header .btn {
     width: 100%;
+  }
+
+  /* let the bill reflow to the screen so amounts stay visible on phones */
+  .bill-scroll {
+    padding: 0;
+    border: none;
+    background: none;
+  }
+
+  .bill-paper {
+    min-width: 0;
+    padding: 16px 10px 14px;
+    font-size: 11px;
+  }
+
+  .bill-table th,
+  .bill-table td {
+    padding: 3px 5px;
+    overflow-wrap: anywhere;
+  }
+
+  .bill-address > span:first-child {
+    flex-shrink: 0;
+    overflow-wrap: normal;
+  }
+
+  .bill-bank div {
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .bill-bank dd {
+    overflow-wrap: normal;
+  }
+
+  .bill-closing {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .bill-signatory {
+    margin-top: 28px;
+  }
+
+  .bill-footer,
+  .bill-thanks {
+    font-size: 10px;
+  }
+
+  .bill-dialog-body {
+    padding: 14px;
   }
 
   .table-wrap {

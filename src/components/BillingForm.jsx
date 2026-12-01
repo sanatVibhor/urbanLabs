@@ -1,19 +1,22 @@
 import StudentSelect from "./StudentSelect";
+import { CYCLE_MONTHS } from "../utils/billingConfig";
+import { billingCycleFor } from "../utils/buildBill";
 
 export default function BillingForm({
   students,
   selectedId,
   onStudentChange,
-  billingMonth,
-  onBillingMonthChange,
+  cycleStart,
+  onCycleStartChange,
   invoiceDate,
   onInvoiceDateChange,
-  phone,
-  onPhoneChange,
-  isBulk,
+  receiver,
+  onReceiverChange,
   onGenerate,
   canGenerate,
 }) {
+  const cycle = billingCycleFor(cycleStart);
+
   return (
     <form
       className="card form-card"
@@ -25,7 +28,10 @@ export default function BillingForm({
       <div className="card-header">
         <div>
           <h2>Generate Hostel Bill</h2>
-          <p className="muted">Fill in the details, preview, then export a print-ready PDF.</p>
+          <p className="muted">
+            Bills cover a {CYCLE_MONTHS}-month cycle. Fill in the details, review the bill on screen,
+            then export a print-ready PDF.
+          </p>
         </div>
       </div>
 
@@ -35,14 +41,14 @@ export default function BillingForm({
         </div>
 
         <div className="field">
-          <label className="field-label" htmlFor="billing-month">
-            Billing Month
+          <label className="field-label" htmlFor="cycle-start">
+            Cycle Start Month
           </label>
           <input
-            id="billing-month"
+            id="cycle-start"
             type="month"
-            value={billingMonth}
-            onChange={(e) => onBillingMonthChange(e.target.value)}
+            value={cycleStart}
+            onChange={(e) => onCycleStartChange(e.target.value)}
             required
           />
         </div>
@@ -61,21 +67,42 @@ export default function BillingForm({
         </div>
 
         <div className="field">
-          <label className="field-label" htmlFor="phone-number">
-            Phone Number
+          <label className="field-label" htmlFor="receiver-institution">
+            College / Campus
           </label>
           <input
-            id="phone-number"
-            type="tel"
-            value={isBulk ? "" : phone}
-            placeholder={isBulk ? "Uses each student's saved number" : "+91 XXXXXXXXXX"}
-            onChange={(e) => onPhoneChange(e.target.value)}
-            disabled={isBulk}
+            id="receiver-institution"
+            type="text"
+            value={receiver.institution}
+            placeholder="e.g. Amity, Main Campus"
+            onChange={(e) => onReceiverChange({ ...receiver, institution: e.target.value })}
+          />
+        </div>
+
+        <div className="field">
+          <label className="field-label" htmlFor="receiver-city">
+            City, State
+          </label>
+          <input
+            id="receiver-city"
+            type="text"
+            value={receiver.city}
+            placeholder="e.g. Ranchi, Jharkhand"
+            onChange={(e) => onReceiverChange({ ...receiver, city: e.target.value })}
           />
         </div>
       </div>
 
-      <div className="form-actions">
+      <div className="form-actions form-actions--split">
+        <p className="cycle-note">
+          {cycle ? (
+            <>
+              <strong>{CYCLE_MONTHS}-month billing cycle:</strong> {cycle.label}
+            </>
+          ) : (
+            `Pick a start month for the ${CYCLE_MONTHS}-month billing cycle.`
+          )}
+        </p>
         <button type="submit" className="btn btn-primary" disabled={!canGenerate}>
           Generate Preview
         </button>

@@ -1,32 +1,43 @@
-import { formatDateDDMMYYYY, parseMonthInput } from "./formatDate";
+import { CYCLE_MONTHS, MAINTENANCE_PER_MONTH, TRANSPORT_PER_MONTH } from "./billingConfig";
+import { formatDateDDMMYYYY, monthRange } from "./formatDate";
 import { peekInvoiceNumbers, nextInvoiceNumber } from "./invoiceNumber";
 
-function billItemsFor(student, monthLabel) {
-  return [
-    {
-      label: `Hostel Fees for the month of ${monthLabel}`,
-      amount: student.monthlyFee,
-    },
-  ];
+export function billingCycleFor(cycleStart) {
+  return monthRange(cycleStart, CYCLE_MONTHS);
 }
 
-function baseBill(student, { billingMonth, invoiceDate, phone }) {
-  const { label: monthLabel } = parseMonthInput(billingMonth);
+function billItemsFor(student, cycle) {
+  const n = cycle.months;
+  return [
+    {
+      name: "Hostel Fees",
+      label: `Hostel Fees (Including 3 Time Meal) (${cycle.shortLabel})`,
+      monthly: Number(student.monthlyFee) || 0,
+    },
+    { name: "Transportation", label: `Transportation (${n} Months)`, monthly: TRANSPORT_PER_MONTH },
+    { name: "Maintenance", label: `Maintenance (${n} Months)`, monthly: MAINTENANCE_PER_MONTH },
+  ].map((item) => ({ ...item, amount: item.monthly * n }));
+}
+
+function baseBill(student, { cycleStart, invoiceDate, receiver }) {
+  const cycle = billingCycleFor(cycleStart);
+  const items = billItemsFor(student, cycle);
   return {
     studentId: student.id,
     studentName: student.name,
-    course: student.course,
     roomNo: student.roomNo,
-    phone: phone ?? student.phone,
+    sharingType: student.sharingType,
     date: formatDateDDMMYYYY(invoiceDate),
-    billingMonthLabel: monthLabel,
-    items: billItemsFor(student, monthLabel),
+    cycle,
+    receiverLines: [receiver.institution, receiver.city].map((l) => l.trim()).filter(Boolean),
+    items,
+    total: items.reduce((sum, item) => sum + item.amount, 0),
   };
 }
 
 // Builds preview bills with provisional (non-consumed) invoice numbers.
-// `options.phone` is only meaningful for a single-student bill (the user's
-// possibly-edited phone override); bulk bills always use each student's own phone.
+// options: { cycleStart: "YYYY-MM", invoiceDate: "YYYY-MM-DD",
+//            receiver: { institution, city } }
 export function buildPreviewBills(students, options) {
   const provisionalNumbers = peekInvoiceNumbers(options.invoiceDate, students.length);
   return students.map((student, i) => ({
@@ -35,13 +46,10 @@ export function buildPreviewBills(students, options) {
   }));
 }
 
-// Finalizes bills right before PDF generation: re-derives real, persisted
-// invoice numbers in order so nothing is skipped even if other invoices
-// were generated between preview and download.
-export function finalizeBills(previewBills, students, options) {
-  return previewBills.map((bill) => {
-    const student = students.find((s) => s.id === bill.studentId);
-    const invoiceNo = nextInvoiceNumber(options.invoiceDate);
-    return { ...baseBill(student, { ...options, phone: bill.phone }), invoiceNo };
-  });
+// Finalizes bills right before PDF generation: allocates real, persisted
+// invoice numbers in order so nothing is skipped even if other invoices were
+// generated between preview and download. Everything else stays exactly as
+// reviewed on screen.
+export function finalizeBills(previewBills, invoiceDate) {
+  return previewBills.map((bill) => ({ ...bill, invoiceNo: nextInvoiceNumber(invoiceDate) }));
 }

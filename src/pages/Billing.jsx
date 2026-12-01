@@ -2,11 +2,12 @@ import { useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import studentsSeed from "../data/students.json";
 import BillingForm from "../components/BillingForm";
-import PreviewTable from "../components/PreviewTable";
-import { buildPreviewBills, finalizeBills } from "../utils/buildBill";
+import BillReview from "../components/BillReview";
+import { DEFAULT_RECEIVER } from "../utils/billingConfig";
+import { billingCycleFor, buildPreviewBills, finalizeBills } from "../utils/buildBill";
 import { downloadInvoicePdf } from "../utils/generateInvoicePdf";
 import { downloadBulkInvoicesZip } from "../utils/bulkInvoicePdf";
-import { currentMonthValue, parseMonthInput, todayIso } from "../utils/formatDate";
+import { currentMonthValue, todayIso } from "../utils/formatDate";
 import { useLocalCollection } from "../utils/useLocalCollection";
 
 export default function Billing() {
@@ -18,17 +19,16 @@ export default function Billing() {
     : null;
 
   const [selectedId, setSelectedId] = useState(preselectStudent ? String(preselectStudent.id) : "");
-  const [billingMonth, setBillingMonth] = useState(currentMonthValue());
+  const [cycleStart, setCycleStart] = useState(currentMonthValue());
   const [invoiceDate, setInvoiceDate] = useState(todayIso());
-  const [phone, setPhone] = useState(preselectStudent?.phone || "");
+  const [receiver, setReceiver] = useState(DEFAULT_RECEIVER);
 
   const [previewBills, setPreviewBills] = useState(null);
   const [downloading, setDownloading] = useState(false);
   const [progress, setProgress] = useState({ done: 0, total: 0 });
   const [error, setError] = useState("");
 
-  const isBulk = selectedId === "all";
-  const canGenerate = Boolean(selectedId) && Boolean(billingMonth) && Boolean(invoiceDate);
+  const canGenerate = Boolean(selectedId) && Boolean(cycleStart) && Boolean(invoiceDate);
 
   const targetStudents = useMemo(() => {
     if (selectedId === "all") return students;
@@ -36,16 +36,13 @@ export default function Billing() {
     return s ? [s] : [];
   }, [selectedId, students]);
 
-  function handleStudentChange(id) {
-    setSelectedId(id);
-    setPreviewBills(null);
-    setError("");
-    if (id === "all") {
-      setPhone("");
-    } else {
-      const s = students.find((st) => String(st.id) === String(id));
-      setPhone(s?.phone || "");
-    }
+  // Any change to the inputs invalidates a preview that was built from them.
+  function withReset(setter) {
+    return (value) => {
+      setter(value);
+      setPreviewBills(null);
+      setError("");
+    };
   }
 
   function handleGenerate() {
@@ -54,17 +51,11 @@ export default function Billing() {
       setError("Select a student, or choose All Students.");
       return;
     }
-    const { label: monthLabel } = parseMonthInput(billingMonth);
-    if (!monthLabel) {
-      setError("Choose a billing month.");
+    if (!billingCycleFor(cycleStart)) {
+      setError("Choose the start month of the billing cycle.");
       return;
     }
-    const bills = buildPreviewBills(targetStudents, {
-      billingMonth,
-      invoiceDate,
-      phone: isBulk ? undefined : phone,
-    });
-    setPreviewBills(bills);
+    setPreviewBills(buildPreviewBills(targetStudents, { cycleStart, invoiceDate, receiver }));
   }
 
   async function handleDownload() {
@@ -73,16 +64,12 @@ export default function Billing() {
     setProgress({ done: 0, total: previewBills.length });
 
     try {
-      const finalBills = finalizeBills(previewBills, targetStudents, {
-        billingMonth,
-        invoiceDate,
-      });
+      const finalBills = finalizeBills(previewBills, invoiceDate);
 
       if (finalBills.length === 1) {
         downloadInvoicePdf(finalBills[0]);
       } else {
-        const { label: monthLabel } = parseMonthInput(billingMonth);
-        const zipName = `UrbanNest_Bills_${monthLabel.replace(" ", "_")}.zip`;
+        const zipName = `UrbanNest_Bills_${finalBills[0].cycle.fileLabel}.zip`;
         await downloadBulkInvoicesZip(finalBills, zipName, (done, total) =>
           setProgress({ done, total })
         );
@@ -103,20 +90,13 @@ export default function Billing() {
       <BillingForm
         students={students}
         selectedId={selectedId}
-        onStudentChange={handleStudentChange}
-        billingMonth={billingMonth}
-        onBillingMonthChange={(v) => {
-          setBillingMonth(v);
-          setPreviewBills(null);
-        }}
+        onStudentChange={withReset(setSelectedId)}
+        cycleStart={cycleStart}
+        onCycleStartChange={withReset(setCycleStart)}
         invoiceDate={invoiceDate}
-        onInvoiceDateChange={(v) => {
-          setInvoiceDate(v);
-          setPreviewBills(null);
-        }}
-        phone={phone}
-        onPhoneChange={setPhone}
-        isBulk={isBulk}
+        onInvoiceDateChange={withReset(setInvoiceDate)}
+        receiver={receiver}
+        onReceiverChange={withReset(setReceiver)}
         onGenerate={handleGenerate}
         canGenerate={canGenerate}
       />
@@ -124,7 +104,7 @@ export default function Billing() {
       {error && <div className="alert">{error}</div>}
 
       {previewBills && previewBills.length > 0 && (
-        <PreviewTable
+        <BillReview
           bills={previewBills}
           onDownload={handleDownload}
           downloading={downloading}

@@ -63,14 +63,21 @@ Open the printed local URL (e.g. `http://localhost:5173`) in a browser.
 
 ## Billing details
 
-- Pick a student from the searchable dropdown (or **All Students** for
-  bulk), set the billing month, invoice date, and phone number.
-- **Generate Preview** shows a verification table with every field that
-  will go on the bill(s), including a provisional invoice number.
-- **Download PDF** renders the bill(s) in the original layout.
+- Bills are raised for a **3-month cycle**. Pick a student from the
+  searchable dropdown (or **All Students** for bulk), the cycle's start
+  month, the invoice date, and the receiver's college/campus and city
+  (defaults: "Amity, Main Campus" / "Ranchi, Jharkhand").
+- Each bill has three lines, each charged for the 3 months of the cycle:
+  hostel fees incl. 3 meals (the student's monthly room fee × 3),
+  transportation (₹1,000/month) and maintenance (₹500/month).
+- **Generate Preview** confirms "Billing generated for 3-month cycle" and
+  shows the bill on screen exactly as it will print: the full bill for a
+  single student, or for bulk a breakdown table where **View bill** opens
+  any student's full bill in a pop-up.
+- **Download PDF** renders the bill(s) in the current "Bill of Supply" format.
   - Single student → one PDF download.
   - All Students → each student gets their own individual PDF, packaged
-    together into one ZIP download (`UrbanNest_Bills_<Month>.zip`).
+    together into one ZIP download (`UrbanNest_Bills_<Sept-Nov_2026>.zip`).
 - Invoice numbers follow `UN/<financial-year>/<sequence>` (Apr–Mar Indian
   FY) and are only permanently allocated when you actually click Download —
   so re-generating a preview never burns/skips numbers.
@@ -84,9 +91,12 @@ Open the printed local URL (e.g. `http://localhost:5173`) in a browser.
 - [src/pages/Students.jsx](src/pages/Students.jsx) — the roster page; also
   where Add/Delete Student lives, including the room-vacancy lookup that
   feeds the "Room" dropdown in the Add form.
+- [src/utils/billingConfig.js](src/utils/billingConfig.js) — cycle length,
+  transport/maintenance rates, default receiver address, and the static
+  company/bank details printed on every bill.
 - [src/utils/generateInvoicePdf.js](src/utils/generateInvoicePdf.js) — draws
-  the bill layout with jsPDF. Static company/bank info lives at the top of
-  this file.
+  the bill layout with jsPDF; [BillPreview.jsx](src/components/BillPreview.jsx)
+  is its on-screen twin, rendered from the same bill object.
 - [src/utils/bulkInvoicePdf.js](src/utils/bulkInvoicePdf.js) — zips
   individual PDFs for bulk billing.
 - [src/components/StudentSelect.jsx](src/components/StudentSelect.jsx) — the

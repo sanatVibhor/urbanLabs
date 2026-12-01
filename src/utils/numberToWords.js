@@ -44,7 +44,7 @@ export function numberToIndianWords(amount) {
 }
 
 export function amountInWords(amount) {
-  return `Rupees ${numberToIndianWords(amount)} Only`;
+  return `Rs. ${numberToIndianWords(amount)} Only.`;
 }
 
 export function formatCurrency(amount) {

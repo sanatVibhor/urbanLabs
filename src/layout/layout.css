@@ -199,7 +199,9 @@
 @media (min-width: 960px) {
   .shell {
     display: grid;
-    grid-template-columns: 260px 1fr;
+    /* minmax(0, …) so wide tables scroll inside their card instead of
+       stretching the whole page past the viewport */
+    grid-template-columns: 260px minmax(0, 1fr);
   }
 
   .sidebar {
