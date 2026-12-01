@@ -3,10 +3,24 @@
 // Every bill covers this many months, starting from the chosen start month.
 export const CYCLE_MONTHS = 3;
 
-// Flat per-month charges added on top of each student's room fee
-// (rates taken from the hostel's current Bill of Supply format).
-export const TRANSPORT_PER_MONTH = 1000;
-export const MAINTENANCE_PER_MONTH = 500;
+// Hostel fees (including 3 meals) for one full cycle, by room type.
+// The room type is chosen on the Billing page for each run.
+export const ROOM_TYPES = [
+  { id: "two", label: "Two Sharing", hostelFee: 27000 },
+  { id: "three", label: "Three Sharing", hostelFee: 25500 },
+];
+
+// Flat charges for one full cycle, the same for every room type.
+export const TRANSPORT_FEE = 3000;
+export const MAINTENANCE_FEE = 1500;
+
+export function roomTypeById(id) {
+  return ROOM_TYPES.find((t) => t.id === id) || null;
+}
+
+export function cycleTotalFor(roomType) {
+  return roomType.hostelFee + TRANSPORT_FEE + MAINTENANCE_FEE;
+}
 
 // Default "Service Receiver" address lines printed under the student's name.
 export const DEFAULT_RECEIVER = {

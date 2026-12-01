@@ -64,12 +64,20 @@ Open the printed local URL (e.g. `http://localhost:5173`) in a browser.
 ## Billing details
 
 - Bills are raised for a **3-month cycle**. Pick a student from the
-  searchable dropdown (or **All Students** for bulk), the cycle's start
-  month, the invoice date, and the receiver's college/campus and city
-  (defaults: "Amity, Main Campus" / "Ranchi, Jharkhand").
-- Each bill has three lines, each charged for the 3 months of the cycle:
-  hostel fees incl. 3 meals (the student's monthly room fee × 3),
-  transportation (₹1,000/month) and maintenance (₹500/month).
+  searchable dropdown (or **All Students** for bulk), the **room type**,
+  the cycle's start month, the invoice date, and the receiver's
+  college/campus and city (defaults: "Amity, Main Campus" /
+  "Ranchi, Jharkhand").
+- Amounts per 3-month cycle, set by the room type chosen on the Billing
+  page (in bulk, the choice applies to every student in the run):
+
+  | Room type     | Hostel fees (incl. 3 meals) | Transportation | Maintenance | Total   |
+  |---------------|-----------------------------|----------------|-------------|---------|
+  | Two Sharing   | ₹27,000                     | ₹3,000         | ₹1,500      | ₹31,500 |
+  | Three Sharing | ₹25,500                     | ₹3,000         | ₹1,500      | ₹30,000 |
+
+  These rates live in [src/utils/billingConfig.js](src/utils/billingConfig.js);
+  the per-student `monthlyFee` in the roster is not used for billing.
 - **Generate Preview** confirms "Billing generated for 3-month cycle" and
   shows the bill on screen exactly as it will print: the full bill for a
   single student, or for bulk a breakdown table where **View bill** opens
@@ -92,7 +100,7 @@ Open the printed local URL (e.g. `http://localhost:5173`) in a browser.
   where Add/Delete Student lives, including the room-vacancy lookup that
   feeds the "Room" dropdown in the Add form.
 - [src/utils/billingConfig.js](src/utils/billingConfig.js) — cycle length,
-  transport/maintenance rates, default receiver address, and the static
+  room-type hostel fees, transport/maintenance fees, default receiver address, and the static
   company/bank details printed on every bill.
 - [src/utils/generateInvoicePdf.js](src/utils/generateInvoicePdf.js) — draws
   the bill layout with jsPDF; [BillPreview.jsx](src/components/BillPreview.jsx)

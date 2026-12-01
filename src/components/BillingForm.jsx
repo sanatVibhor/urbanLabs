@@ -1,11 +1,16 @@
 import StudentSelect from "./StudentSelect";
-import { CYCLE_MONTHS } from "../utils/billingConfig";
+import { CYCLE_MONTHS, ROOM_TYPES, cycleTotalFor } from "../utils/billingConfig";
 import { billingCycleFor } from "../utils/buildBill";
+
+const inr = (n) => n.toLocaleString("en-IN");
 
 export default function BillingForm({
   students,
   selectedId,
   onStudentChange,
+  roomTypeId,
+  onRoomTypeChange,
+  isBulk,
   cycleStart,
   onCycleStartChange,
   invoiceDate,
@@ -39,6 +44,34 @@ export default function BillingForm({
         <div className="field field-wide">
           <StudentSelect students={students} value={selectedId} onChange={onStudentChange} />
         </div>
+
+        <fieldset className="field-wide room-type-field">
+          <legend className="field-label">Room Type</legend>
+          <div className="room-type-options">
+            {ROOM_TYPES.map((t) => (
+              <label
+                key={t.id}
+                className={`room-type-option ${roomTypeId === t.id ? "is-selected" : ""}`}
+              >
+                <input
+                  type="radio"
+                  name="room-type"
+                  value={t.id}
+                  checked={roomTypeId === t.id}
+                  onChange={() => onRoomTypeChange(t.id)}
+                  required
+                />
+                <span className="room-type-name">{t.label}</span>
+                <span className="room-type-meta">
+                  Hostel fees ₹{inr(t.hostelFee)} · Total ₹{inr(cycleTotalFor(t))}
+                </span>
+              </label>
+            ))}
+          </div>
+          {isBulk && (
+            <p className="field-hint">Applies to every student's bill in this run.</p>
+          )}
+        </fieldset>
 
         <div className="field">
           <label className="field-label" htmlFor="cycle-start">

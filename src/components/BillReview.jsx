@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import BillPreview from "./BillPreview";
-import { CYCLE_MONTHS, MAINTENANCE_PER_MONTH, TRANSPORT_PER_MONTH } from "../utils/billingConfig";
+import { CYCLE_MONTHS } from "../utils/billingConfig";
 import { formatCurrency } from "../utils/numberToWords";
 
 const inr = (n) => n.toLocaleString("en-IN");
 
-function CycleBanner({ cycle }) {
+// Every bill in a run shares the cycle, room type and amounts, so the first
+// bill describes them all.
+function CycleBanner({ bill }) {
+  const { cycle, roomType, items, total } = bill;
   return (
     <div className="cycle-banner" role="status">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -18,8 +21,9 @@ function CycleBanner({ cycle }) {
           Billing generated for {CYCLE_MONTHS}-month cycle: {cycle.label}
         </p>
         <p className="cycle-banner-detail">
-          Hostel fees (incl. 3 meals), transportation (₹{inr(TRANSPORT_PER_MONTH)}/month) and
-          maintenance (₹{inr(MAINTENANCE_PER_MONTH)}/month) are each charged for {CYCLE_MONTHS} months.
+          <strong>{roomType}</strong> ·{" "}
+          {items.map((item) => `${item.name} ₹${inr(item.amount)}`).join(" + ")} ={" "}
+          <strong>₹{inr(total)}</strong> per bill
         </p>
       </div>
     </div>
@@ -91,7 +95,7 @@ export default function BillReview({ bills, onDownload, downloading, progress })
         </button>
       </div>
 
-      <CycleBanner cycle={bills[0].cycle} />
+      <CycleBanner bill={bills[0]} />
 
       {downloading && isBulk && (
         <div className="progress-track">

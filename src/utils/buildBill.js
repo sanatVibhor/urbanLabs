@@ -1,4 +1,4 @@
-import { CYCLE_MONTHS, MAINTENANCE_PER_MONTH, TRANSPORT_PER_MONTH } from "./billingConfig";
+import { CYCLE_MONTHS, MAINTENANCE_FEE, TRANSPORT_FEE, roomTypeById } from "./billingConfig";
 import { formatDateDDMMYYYY, monthRange } from "./formatDate";
 import { peekInvoiceNumbers, nextInvoiceNumber } from "./invoiceNumber";
 
@@ -6,27 +6,28 @@ export function billingCycleFor(cycleStart) {
   return monthRange(cycleStart, CYCLE_MONTHS);
 }
 
-function billItemsFor(student, cycle) {
+function billItemsFor(roomType, cycle) {
   const n = cycle.months;
   return [
     {
       name: "Hostel Fees",
       label: `Hostel Fees (Including 3 Time Meal) (${cycle.shortLabel})`,
-      monthly: Number(student.monthlyFee) || 0,
+      amount: roomType.hostelFee,
     },
-    { name: "Transportation", label: `Transportation (${n} Months)`, monthly: TRANSPORT_PER_MONTH },
-    { name: "Maintenance", label: `Maintenance (${n} Months)`, monthly: MAINTENANCE_PER_MONTH },
-  ].map((item) => ({ ...item, amount: item.monthly * n }));
+    { name: "Transportation", label: `Transportation (${n} Months)`, amount: TRANSPORT_FEE },
+    { name: "Maintenance", label: `Maintenance (${n} Months)`, amount: MAINTENANCE_FEE },
+  ];
 }
 
-function baseBill(student, { cycleStart, invoiceDate, receiver }) {
+function baseBill(student, { cycleStart, roomTypeId, invoiceDate, receiver }) {
   const cycle = billingCycleFor(cycleStart);
-  const items = billItemsFor(student, cycle);
+  const roomType = roomTypeById(roomTypeId);
+  const items = billItemsFor(roomType, cycle);
   return {
     studentId: student.id,
     studentName: student.name,
     roomNo: student.roomNo,
-    sharingType: student.sharingType,
+    roomType: roomType.label,
     date: formatDateDDMMYYYY(invoiceDate),
     cycle,
     receiverLines: [receiver.institution, receiver.city].map((l) => l.trim()).filter(Boolean),
@@ -36,8 +37,8 @@ function baseBill(student, { cycleStart, invoiceDate, receiver }) {
 }
 
 // Builds preview bills with provisional (non-consumed) invoice numbers.
-// options: { cycleStart: "YYYY-MM", invoiceDate: "YYYY-MM-DD",
-//            receiver: { institution, city } }
+// options: { cycleStart: "YYYY-MM", roomTypeId: ROOM_TYPES[].id,
+//            invoiceDate: "YYYY-MM-DD", receiver: { institution, city } }
 export function buildPreviewBills(students, options) {
   const provisionalNumbers = peekInvoiceNumbers(options.invoiceDate, students.length);
   return students.map((student, i) => ({

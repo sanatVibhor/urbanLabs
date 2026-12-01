@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import studentsSeed from "../data/students.json";
 import BillingForm from "../components/BillingForm";
 import BillReview from "../components/BillReview";
-import { DEFAULT_RECEIVER } from "../utils/billingConfig";
+import { DEFAULT_RECEIVER, roomTypeById } from "../utils/billingConfig";
 import { billingCycleFor, buildPreviewBills, finalizeBills } from "../utils/buildBill";
 import { downloadInvoicePdf } from "../utils/generateInvoicePdf";
 import { downloadBulkInvoicesZip } from "../utils/bulkInvoicePdf";
@@ -19,6 +19,7 @@ export default function Billing() {
     : null;
 
   const [selectedId, setSelectedId] = useState(preselectStudent ? String(preselectStudent.id) : "");
+  const [roomTypeId, setRoomTypeId] = useState("");
   const [cycleStart, setCycleStart] = useState(currentMonthValue());
   const [invoiceDate, setInvoiceDate] = useState(todayIso());
   const [receiver, setReceiver] = useState(DEFAULT_RECEIVER);
@@ -28,7 +29,8 @@ export default function Billing() {
   const [progress, setProgress] = useState({ done: 0, total: 0 });
   const [error, setError] = useState("");
 
-  const canGenerate = Boolean(selectedId) && Boolean(cycleStart) && Boolean(invoiceDate);
+  const canGenerate =
+    Boolean(selectedId) && Boolean(roomTypeId) && Boolean(cycleStart) && Boolean(invoiceDate);
 
   const targetStudents = useMemo(() => {
     if (selectedId === "all") return students;
@@ -51,11 +53,17 @@ export default function Billing() {
       setError("Select a student, or choose All Students.");
       return;
     }
+    if (!roomTypeById(roomTypeId)) {
+      setError("Choose the room type.");
+      return;
+    }
     if (!billingCycleFor(cycleStart)) {
       setError("Choose the start month of the billing cycle.");
       return;
     }
-    setPreviewBills(buildPreviewBills(targetStudents, { cycleStart, invoiceDate, receiver }));
+    setPreviewBills(
+      buildPreviewBills(targetStudents, { cycleStart, roomTypeId, invoiceDate, receiver })
+    );
   }
 
   async function handleDownload() {
@@ -91,6 +99,9 @@ export default function Billing() {
         students={students}
         selectedId={selectedId}
         onStudentChange={withReset(setSelectedId)}
+        roomTypeId={roomTypeId}
+        onRoomTypeChange={withReset(setRoomTypeId)}
+        isBulk={selectedId === "all"}
         cycleStart={cycleStart}
         onCycleStartChange={withReset(setCycleStart)}
         invoiceDate={invoiceDate}
